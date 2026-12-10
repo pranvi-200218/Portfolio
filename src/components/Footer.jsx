@@ -31,11 +31,6 @@ export default function Footer() {
               <i className="bx bx-envelope footer__social-icon" />
             </a>
           </li>
-          <li className="footer__social-item">
-            <a href="https://api.whatsapp.com/send?phone=+917510085481" target="_blank" rel="noopener noreferrer" className="footer__social-link">
-              <i className="bx bxl-whatsapp footer__social-icon" />
-            </a>
-          </li>
         </ul>
 
         <span className="footer__copy">
