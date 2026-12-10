@@ -181,6 +181,17 @@ export default function Hero() {
             </div>
           </div>
 
+          {/* Subtle Center Divider Line + Floating Stack Icons (Desktop) */}
+          <div className="hero__divider" aria-hidden="true">
+            <span className="hero__divider-line" />
+            <div className="hero__divider-icons">
+              <span className="hero__divider-icon"><i className="bx bxl-react" /></span>
+              <span className="hero__divider-icon"><i className="bx bx-code-curly" /></span>
+              <span className="hero__divider-icon"><i className="bx bx-server" /></span>
+              <span className="hero__divider-icon"><i className="bx bx-data" /></span>
+            </div>
+          </div>
+
           <div className="home__visual">
             <ParticlePortrait3D src="/assets/img/profile1.png" />
           </div>

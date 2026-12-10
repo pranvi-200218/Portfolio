@@ -3,17 +3,20 @@ export const FRONTEND_SKILLS = [
   { name: "JavaScript", icon: "bxl-javascript", pct: 85 },
   { name: "HTML5 & CSS3", icon: "bxl-html5", pct: 90 },
   { name: "Tailwind CSS", icon: "bxl-tailwind-css", pct: 84 },
+  { name: "GSAP Motion", icon: "bx-cube", pct: 82 },
   { name: "Vite & Vercel", icon: "bx-bolt-circle", pct: 80 },
-  { name: "GSAP & 3D UI", icon: "bx-cube", pct: 82 },
+  { name: "REST APIs", icon: "bx-transfer-alt", pct: 82 },
 ];
 
 export const BACKEND_SKILLS = [
   { name: "Node.js", icon: "bxl-nodejs", pct: 82 },
   { name: "Express.js", icon: "bx-server", pct: 84 },
   { name: "MongoDB", icon: "bx-data", pct: 80 },
-  { name: "JWT & Security", icon: "bx-shield-quarter", pct: 78 },
-  { name: "Java & DSA", icon: "bxl-java", pct: 78 },
+  { name: "Appwrite", icon: "bx-cloud", pct: 78 },
+  { name: "Core Java", icon: "bxl-java", pct: 80 },
+  { name: "OOP", icon: "bx-shape-polygon", pct: 80 },
   { name: "Git & GitHub", icon: "bxl-git", pct: 84 },
+  { name: "Cyber Hygiene", icon: "bx-shield-quarter", pct: 82 },
 ];
 
 export const EDUCATION = {

@@ -93,6 +93,8 @@ export default function Resume() {
     const loop = () => {
       smoothProgressRef.current += (targetProgressRef.current - smoothProgressRef.current) * 0.12;
       const prog = smoothProgressRef.current;
+      const velocity = Math.abs(targetProgressRef.current - prog);
+      const isSprinting = velocity > 0.012;
 
       const W = canvas.clientWidth || 960;
       const H = canvas.clientHeight || 560;
@@ -141,8 +143,8 @@ export default function Resume() {
       ctx.lineTo(centerX + roadBotW / 2, H);
       ctx.stroke();
 
-      // Rushing 3D lane dashes & 3D Street Lights
-      const speedPhase = (prog * 18) % 1;
+      // Rushing 3D lane dashes & 3D Street Lights (faster when bot sprints between stops)
+      const speedPhase = (prog * 24) % 1;
       const segments = 12;
 
       for (let i = 0; i < segments; i++) {
@@ -205,16 +207,18 @@ export default function Resume() {
         }
       }
 
-      // Smooth Bot movement updated directly via DOM ref at 60fps
+      // Smooth Bot movement: sprints fast between stops, stands upright at milestone
       if (botRef.current) {
         const idx = Math.min(5, Math.floor(prog * 5.99));
         const isParked = prog >= 0.94;
         const isLeft = idx % 2 === 0;
-        const steerX = isParked ? 0 : isLeft ? -42 : 42;
-        const headTurnY = isParked ? 0 : isLeft ? -22 : 22;
-        const strideBob = isParked ? 0 : Math.sin(prog * Math.PI * 26) * 7;
-        const headTiltZ = isParked ? 0 : Math.cos(prog * Math.PI * 13) * 4;
-        botRef.current.style.transform = `translate3d(calc(-50% + ${steerX}px), ${strideBob}px, 0) perspective(600px) rotateY(${headTurnY}deg) rotateZ(${headTiltZ}deg)`;
+        const steerX = isParked ? 0 : isLeft ? -48 : 48;
+        const headTurnY = isParked ? 0 : isLeft ? -24 : 24;
+        const sprintLeanX = isSprinting && !isParked ? 14 : 0;
+        const sprintScale = isSprinting && !isParked ? 1.06 : 1;
+        const strideBob = isParked ? 0 : Math.sin(prog * Math.PI * 34) * (isSprinting ? 12 : 7);
+        const headTiltZ = isParked ? 0 : Math.cos(prog * Math.PI * 17) * (isSprinting ? 7 : 3);
+        botRef.current.style.transform = `translate3d(calc(-50% + ${steerX}px), ${strideBob}px, 0) scale(${sprintScale}) perspective(600px) rotateX(${sprintLeanX}deg) rotateY(${headTurnY}deg) rotateZ(${headTiltZ}deg)`;
       }
 
       rafId = requestAnimationFrame(loop);

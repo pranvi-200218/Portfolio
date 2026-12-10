@@ -13,15 +13,16 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [inHeader, setInHeader] = useState(false);
   const [activeId, setActiveId] = useState("home");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
       const y = window.scrollY;
-      setScrolled(y >= 50);
-
-      const aboutEl = document.getElementById("about");
-      const threshold = aboutEl ? aboutEl.offsetTop - 220 : window.innerHeight * 0.6;
-      setInHeader(y >= threshold);
+      const isScrolled = y >= 24;
+      setScrolled(isScrolled);
+      setInHeader(isScrolled);
 
       document.querySelectorAll("section[id]").forEach((sec) => {
         const top = sec.offsetTop - 100;
@@ -32,14 +33,24 @@ export default function Header() {
       });
     };
 
-    onScroll();
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <>
-      <header className={`header ${scrolled ? "scroll-header" : ""} ${inHeader ? "has-zigzag" : ""}`} id="header">
+      <header
+        className={`header ${scrolled ? "scroll-header" : ""} ${inHeader ? "has-zigzag" : ""}`}
+        id="header"
+      >
         <nav className="nav container">
           <a href="#" className="nav__logo">
             Pranvi<span className="nav__logo-dot">.</span>
@@ -53,10 +64,39 @@ export default function Header() {
             >
               <i className="bx bx-download" /> Resume
             </a>
+
+            <button
+              type="button"
+              className="nav__hamburger"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              <i className={`bx ${menuOpen ? "bx-x" : "bx-menu"}`} />
+            </button>
           </div>
         </nav>
       </header>
 
+      {/* Mobile Hamburger Drawer */}
+      <div className={`mobile-drawer ${menuOpen ? "is-open" : ""}`}>
+        <ul className="mobile-drawer__list">
+          {NAV_ITEMS.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                className={`mobile-drawer__link ${activeId === item.href.slice(1) ? "is-active" : ""}`}
+                onClick={() => setMenuOpen(false)}
+              >
+                <i className={`bx ${item.icon}`} />
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Desktop Icon Dock */}
       <div className={`nav__menu ${inHeader ? "nav__menu--docked-top" : ""}`}>
         <ul className="nav__list">
           {NAV_ITEMS.map((item) => (

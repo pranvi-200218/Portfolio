@@ -15,22 +15,28 @@ const CUBOID_PALETTE = [
   { front: "#6F1D45", right: "#4A102C", top: "#8D2B5B", text: "#FFF0DC" },
   { front: "#852B2B", right: "#5A1A1A", top: "#A33D3D", text: "#FFF0DC" },
   { front: "#B03A2E", right: "#7E251C", top: "#CA5145", text: "#FFF0DC" },
+  { front: "#681018", right: "#42080D", top: "#871B25", text: "#FFF0DC" },
+  { front: "#942F3B", right: "#631B24", top: "#B44553", text: "#FFF0DC" },
+  { front: "#7F3B26", right: "#522314", top: "#9E4F36", text: "#FFF0DC" },
 ];
 
-// Clustered together organically on the left side
+// 15 3D cubes clustered organically on the left side
 const CLUSTER_LAYOUT = [
-  { left: "6%", top: "4%", rot: -6 },
-  { left: "34%", top: "2%", rot: 5 },
-  { left: "62%", top: "6%", rot: -4 },
-  { left: "12%", top: "28%", rot: 6 },
-  { left: "40%", top: "26%", rot: -7 },
-  { left: "66%", top: "30%", rot: 4 },
-  { left: "6%", top: "52%", rot: -5 },
-  { left: "35%", top: "50%", rot: 7 },
-  { left: "63%", top: "54%", rot: -6 },
-  { left: "16%", top: "75%", rot: 4 },
-  { left: "44%", top: "74%", rot: -5 },
-  { left: "70%", top: "76%", rot: 6 },
+  { left: "4%", top: "3%", rot: -6 },
+  { left: "28%", top: "1%", rot: 5 },
+  { left: "52%", top: "4%", rot: -4 },
+  { left: "74%", top: "2%", rot: 7 },
+  { left: "10%", top: "27%", rot: 6 },
+  { left: "34%", top: "25%", rot: -7 },
+  { left: "58%", top: "28%", rot: 4 },
+  { left: "78%", top: "26%", rot: -5 },
+  { left: "4%", top: "52%", rot: -5 },
+  { left: "29%", top: "50%", rot: 7 },
+  { left: "53%", top: "53%", rot: -6 },
+  { left: "75%", top: "51%", rot: 5 },
+  { left: "14%", top: "76%", rot: 4 },
+  { left: "42%", top: "75%", rot: -5 },
+  { left: "68%", top: "76%", rot: 6 },
 ];
 
 const ALL_SKILLS = [...FRONTEND_SKILLS, ...BACKEND_SKILLS].map((s, idx) => ({

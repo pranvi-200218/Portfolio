@@ -50,26 +50,70 @@ export default function AmbientEffects() {
 
     const trail = [];
     let lastMouse = { x: -999, y: -999 };
-    const pushTrail = (x, y) => {
-      const dist = Math.hypot(x - lastMouse.x, y - lastMouse.y);
+    let cursorPos = { x: -999, y: -999 };
+    const onMoveTrail = (e) => {
+      cursorPos.x = e.clientX;
+      cursorPos.y = e.clientY;
+      const dist = Math.hypot(e.clientX - lastMouse.x, e.clientY - lastMouse.y);
       if (dist > 6) {
         trail.push({
-          x,
-          y,
+          x: e.clientX,
+          y: e.clientY,
           r: Math.min(5.5, 2 + dist * 0.08),
           alpha: 0.42,
         });
         if (trail.length > 26) trail.shift();
-        lastMouse = { x, y };
+        lastMouse = { x: e.clientX, y: e.clientY };
       }
     };
-    const onMoveTrail = (e) => pushTrail(e.clientX, e.clientY);
-    const onTouchTrail = (e) => e.touches[0] && pushTrail(e.touches[0].clientX, e.touches[0].clientY);
+    const onTouchTrail = (e) => {
+      if (!e.touches[0]) return;
+      cursorPos.x = e.touches[0].clientX;
+      cursorPos.y = e.touches[0].clientY;
+      const dist = Math.hypot(cursorPos.x - lastMouse.x, cursorPos.y - lastMouse.y);
+      if (dist > 6) {
+        trail.push({
+          x: cursorPos.x,
+          y: cursorPos.y,
+          r: Math.min(5.5, 2 + dist * 0.08),
+          alpha: 0.42,
+        });
+        if (trail.length > 26) trail.shift();
+        lastMouse = { x: cursorPos.x, y: cursorPos.y };
+      }
+    };
     window.addEventListener("mousemove", onMoveTrail, { passive: true });
     window.addEventListener("touchmove", onTouchTrail, { passive: true });
 
     const animate = () => {
       ctx.clearRect(0, 0, W, H);
+
+      // Subtle architectural dot matrix that softly warps & glows near the cursor
+      const gap = 46;
+      for (let gx = gap / 2; gx < W; gx += gap) {
+        for (let gy = gap / 2; gy < H; gy += gap) {
+          const dx = gx - cursorPos.x;
+          const dy = gy - cursorPos.y;
+          const d = Math.hypot(dx, dy);
+          let px = gx;
+          let py = gy;
+          let dotR = 1.1;
+          let dotA = 0.09;
+
+          if (d < 150 && d > 0.1) {
+            const pull = (1 - d / 150);
+            px += (dx / d) * pull * 10;
+            py += (dy / d) * pull * 10;
+            dotR += pull * 1.4;
+            dotA += pull * 0.28;
+          }
+
+          ctx.beginPath();
+          ctx.arc(px, py, dotR, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(121, 11, 19, ${dotA.toFixed(2)})`;
+          ctx.fill();
+        }
+      }
 
       particles.forEach((p) => {
         p.x += p.vx;
